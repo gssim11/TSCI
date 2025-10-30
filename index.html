@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>외상성 척수손상 (TSCI) 핵심 가이드</title>
+<!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<!-- Google Fonts - Noto Sans KR -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* (개선된 웹페이지 스타일) */
+:root {
+    --primary-color: #005A9C;
+    --secondary-color: #007BFF;
+    --text-color: #333;
+    --light-text-color: #555;
+    --bg-color: #f9fafb;
+    --box-bg-color: #ffffff;
+    --light-bg-color: #f4f7f6;
+    --border-color: #e0e0e0;
+    --warning-bg: #fffbeb;
+    --warning-border: #facc15;
+    --warning-text: #713f12;
+}
+
+body { 
+    font-family: 'Noto Sans KR', 'Helvetica Neue', Arial, sans-serif; 
+    line-height: 1.7; 
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+}
+.container { 
+    width: 90%; 
+    margin: auto; 
+    max-width: 1000px; 
+}
+.header { 
+    text-align: center; 
+    padding: 30px 0 25px 0; 
+    border-bottom: 4px solid var(--primary-color); 
+    margin-bottom: 30px;
+}
+.header h1 { 
+    color: var(--primary-color); 
+    margin: 0; 
+    font-size: 2.4em;
+    font-weight: 700;
+}
+.header p {
+    font-size: 1.2em;
+    color: var(--light-text-color);
+    margin-top: 8px;
+}
+
+.section { 
+    border-bottom: 1px solid var(--border-color); 
+    padding: 30px 0; 
+    margin-bottom: 25px;
+}
+.section h2 { 
+    color: var(--secondary-color); 
+    padding-bottom: 15px; 
+    border-bottom: 2px solid var(--secondary-color); 
+    font-size: 2em;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+}
+.section h3 { 
+    color: var(--text-color); 
+    font-size: 1.5em;
+    font-weight: 700;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+.section h4 {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 10px;
+}
+.section > p {
+    font-size: 1.1em;
+    color: var(--light-text-color);
+}
+
+.flex-container { 
+    display: flex; 
+    justify-content: space-between; 
+    flex-wrap: wrap; 
+    gap: 25px;
+}
+.box { 
+    background-color: var(--box-bg-color); 
+    border-radius: 12px; 
+    padding: 25px; 
+    margin: 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid var(--border-color);
+    flex-basis: calc(50% - 40px); /* 2개 열, gap/padding 고려 */
+    box-sizing: border-box;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+.full-box { 
+    background-color: var(--light-bg-color); 
+    border-radius: 12px; 
+    padding: 25px 30px 25px 25px; /* padding-left 수정 */
+    margin: 15px 0; 
+    border: 1px solid #e8e8e8;
+    border-left: 4px solid var(--secondary-color); /* 테마색 좌측 테두리 추가 */
+}
+.warning-box { 
+    background-color: var(--warning-bg); 
+    border: 1px solid var(--warning-border); 
+    border-left: 6px solid var(--warning-border);
+    border-radius: 8px; 
+    padding: 25px; 
+}
+.warning-box h3 {
+    color: var(--warning-text);
+    margin-top: 0;
+}
+.warning-box p {
+    color: var(--warning-text);
+}
+.warning-box strong {
+    color: #b45309;
+}
+
+.icon { 
+    font-size: 1.2em; 
+    margin-right: 12px; 
+    color: var(--secondary-color);
+    width: 24px; /* 아이콘 정렬을 위한 너비 고정 */
+    text-align: center;
+}
+.box h3 .icon {
+    font-size: 1.1em;
+    color: var(--primary-color);
+}
+.warning-box h3 .icon {
+    color: var(--warning-text);
+}
+
+ul {
+    padding-left: 20px; /* 커스텀 아이콘을 위해 조정 */
+    margin-top: 10px;
+    list-style-type: none; /* 기본 불릿 제거 */
+}
+li {
+    margin-bottom: 10px;
+    font-size: 1.05em;
+    position: relative; /* ::before 포지셔닝 기준 */
+    padding-left: 20px; /* 아이콘을 위한 공간 */
+}
+li::before {
+    content: '\f054'; /* Font Awesome chevron-right */
+    font-family: 'Font Awesome 5 Free';
+    font-weight: 900; /* Solid 스타일 */
+    color: var(--secondary-color);
+    font-size: 0.9em;
+    position: absolute;
+    left: 0;
+    top: 6px; /* 수직 정렬 */
+}
+
+/* 모바일 반응형 */
+@media (max-width: 768px) {
+    .box {
+        flex-basis: 100%; /* 모바일에서는 1개 열 */
+    }
+    .header h1 {
+        font-size: 2em;
+    }
+    .section h2 {
+        font-size: 1.7em;
+    }
+    .section h3 {
+        font-size: 1.3em;
+    }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header class="header">
+    <h1>외상성 척수손상 (Traumatic Spinal Cord Injury, TSCI)</h1>
+    <p>안산대학교 물리치료학과 심경섭 교수</p>
+</header>
+
+<section class="section">
+    <h2><i class="fas fa-notes-medical icon"></i> 1. 외상성 척수손상(TSCI)이란?</h2>
+    <div class="flex-container">
+        <div class="box">
+            <h3><i class="fas fa-file-alt icon"></i> 정의</h3>
+            <p>질병이나 선천적 문제가 아닌, <strong>외상(External Force)</strong>에 의해 발생하는 척수손상을 말합니다. 손상 부위 이하의 운동, 감각, 자율신경 기능이 일시적 또는 영구적으로 변하는 상태입니다.</p>
+        </div>
+        <div class="box">
+            <h3><i class="fas fa-car-crash icon"></i> 주요 발생 원인</h3>
+            <p>가장 흔한 원인은 자동차 사고입니다.</p>
+            <ul>
+                <li><strong>자동차 사고: 48%</strong> </li>
+                <li><strong>낙상: 23%</strong> </li>
+                <li>폭행: 14% </li>
+                <li>스포츠: 9% </li>
+                <li>기타: 6% </li>
+            </ul>
+            <p><small><em>*최근 낙상 비율은 증가 추세, 스포츠 비율은 감소 추세입니다.</em></small></p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2><i class="fas fa-users icon"></i> 2. 기능적 분류: 마비의 범위</h2>
+    <div class="flex-container">
+        <div class="box">
+            <h3><i class="fas fa-user icon"></i> 팔다리마비 (Tetraplegia)</h3>
+            <p><strong>목(경추) 분절</strong>의 손상으로, 팔, 몸통, 다리, 골반의 기능이 모두 상실된 상태를 의미합니다. (이전 용어: Quadriplegia)</p>
+        </div>
+        <div class="box">
+            <h3><i class="fas fa-wheelchair icon"></i> 하반신마비 (Paraplegia)</h3>
+            <p><strong>등(흉추), 허리(요추), 엉치(천추) 분절</strong>의 손상으로, 몸통, 다리, 골반의 기능이 상실된 상태입니다.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2><i class="fas fa-map-marker-alt icon"></i> 3. "레벨"이 중요한 이유: C6와 L1의 결정적 차이</h2>
+    <p>척수손상은 단 <strong>한 레벨(Level)</strong> 차이로 환자의 독립성 수준이 극적으로 달라집니다.</p>
+    <div class="full-box">
+        <h3>C6 손상: "테노데시스 파지(Tenodesis Grasp)" </h3>
+        <p>C6 환자는 C5 환자와 달리 <strong>손목을 펴는 근육(노쪽손목폄근)</strong>이 살아있습니다.</p>
+        <p>이 힘을 이용해 손목을 펴면(신전), 손가락이 수동적으로 쥐어지는 <strong>'테노데시스 파지'</strong>가 가능해집니다. 이 기능 하나로 환자는 보조도구를 이용해 <strong>스스로 식사</strong>를 하거나 <strong>수동 휠체어를 조작</strong>하고 <strong>침상 이동</strong>을 할 수 있게 됩니다.</p>
+    </div>
+    <div class="full-box">
+        <h3>L1 손상: "기능적 보행"</h3>
+        <p>T6 환자와 L1 환자는 모두 하반신마비지만, L1 환자는 <strong>엉덩관절을 굽히는 근육(엉덩허리근)</strong>이 보존됩니다.</p>
+        <p>이 엉덩관절 굽힘 기능이 있기 때문에, L1 환자는 <strong>양쪽 무릎발목발보조기(KAFO)와 목발</strong>을 사용하여 짧은 거리의 <strong>기능적 보행</strong>이 가능해집니다. T6 환자는 이것이 불가능합니다.</p>
+    </div>
+</section>
+
+<section class="section">
+    <h2><i class="fas fa-lightbulb icon"></i> 4. 완전손상 vs. 불완전손상 (ASIA 등급)</h2>
+    <div class="flex-container">
+        <div class="box">
+            <h3><i class="fas fa-battery-empty icon" style="color: #d9534f;"></i> AIS A: 완전손상 (Complete)</h3>
+            <p>가장 아래쪽 엉치분절(S4-5)에서 감각과 운동 기능이 <strong>전혀 없는</strong> 상태입니다. '엉치척수 보존(Sacral Sparing)'이 없습니다.</p>
+        </div>
+        <div class="box">
+            <h3><i class="fas fa-battery-half icon" style="color: #5cb85c;"></i> AIS B~E: 불완전손상 (Incomplete)</h3>
+            <p>S4-5 분절의 감각이나 운동 기능이 <strong>일부 보존된</strong> 상태입니다.</p>
+            <ul>
+                <li><strong>AIS B:</strong> 감각은 보존, 운동 기능은 소실.</li>
+                <li><strong>AIS C:</strong> 운동 기능 보존 (주요 근육 3등급 미만).</li>
+                <li><strong>AIS D:</strong> 운동 기능 보존 (주요 근육 3등급 이상).</li>
+                <li><strong>AIS E:</strong> 정상.</li>
+            </ul>
+            <p><strong>"엉치척수 보존 검사 양성"</strong>은 척수 일부가 살아있음을 의미하며, 환자의 <strong>회복 가능성을 시사하는 매우 중요한 지표</strong>가 됩니다.</p>
+        </div>
+    </div>
+    <div class="full-box">
+        <p><strong>* ZPP (부분적 보존 지역)란?</strong> '완전손상(AIS A)' 환자임에도, 신경학적 수준 바로 아래에 일부 감각이나 운동이 희미하게 남아있는 영역을 말합니다.</p>
+    </div>
+</section>
+
+<section class="section">
+    <h2><i class="fas fa-project-diagram icon"></i> 5. 불완전 척수손상 증후군</h2>
+    <p>손상 부위에 따라 특징적인 증상이 나타납니다.</p>
+    <div class="flex-container">
+        <div class="box">
+            <h4>1. 중심척수증후군</h4>
+            <p>척수 중심부 손상. <strong>팔의 마비가 다리보다 더 심하게</strong> 나타나는 것이 특징입니다 (팔 > 다리).</p>
+        </div>
+        <div class="box">
+            <h4>2. 브라운-시쿼드 증후군</h4>
+            <p>척수의 <strong>반쪽(Hemisection)</strong> 손상. 비대칭 마비가 특징입니다.</p>
+            <ul>
+                <li><strong>손상된 쪽:</strong> 운동 기능, 고유수용감각 상실 </li>
+                <li><strong>반대 쪽:</strong> 통증, 온도 감각 상실 </li>
+            </ul>
+        </div>
+        <div class="box">
+            <h4>3. 앞척수증후군</h4>
+            <p>척수 <strong>앞쪽 2/3</strong> 손상. <strong>운동 기능, 통증, 온도 감각은 상실</strong>되지만, 척수 뒤쪽 기능인 <strong>고유수용감각(위치 감각)은 보존</strong>됩니다.</p>
+        </div>
+        <div class="box">
+            <h4>4. 뒤척수증후군</h4>
+            <p>매우 드묾. 척수 <strong>뒤쪽 1/3</strong> 손상. <strong>고유수용감각과 진동 감각은 상실</strong>되지만, <strong>운동 기능, 통증, 온도는 정상</strong>으로 유지됩니다.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2><i class="fas fa-exclamation-triangle icon"></i> 6. 전신에 미치는 영향 (합병증 및 관리)</h2>
+    <p>척수손상은 단순히 '못 걷는' 문제가 아니라, 전신 시스템의 조절 능력을 상실하는 것입니다.</p>
+
+    <div class="warning-box">
+        <h3><i class="fas fa-bell icon"></i> 응급상황: 자율성 반사기능장애 (AD)</h3>
+        <p><strong>T6 레벨 이상</strong> 손상 환자에게 발생할 수 있는 <strong>응급상황</strong>입니다. 손상 부위 아래의 유해자극(가장 흔한 원인: <strong>방광 팽창</strong>) 으로 인해 혈압이 통제 불능으로 치솟습니다.</p>
+        <p><strong>증상:</strong> 급격한 혈압 상승, 심한 두통, 손상 부위 위쪽의 땀과 얼굴 홍조.</p>
+        <p><strong>대처: ① 즉시 환자를 앉히고 , ② 꽉 끼는 옷을 풀고 , ③ 즉시 소변줄(카테터)을 확인하여 방광을 비워줘야 합니다.</strong></p>
+    </div>
+
+    <div class="flex-container" style="margin-top: 25px;">
+        <div class="box">
+            <h4><i class="fas fa-heartbeat icon"></i> 심혈관계 문제</h4>
+            <ul>
+                <li><strong>기립성 저혈압:</strong> 앉거나 일어설 때 혈압이 급격히 떨어져 어지러움 . (근육 펌프 기능 상실) </li>
+                <li><strong>깊은정맥혈전증 (DVT):</strong> 다리 근육 마비로 혈류가 정체되어 피떡(혈전)이 생김. 이 혈전이 폐를 막으면 <strong>폐색전증</strong>으로 사망할 수 있습니다.</li>
+            </ul>
+        </div>
+        <div class="box">
+            <h4><i class="fas fa-thermometer-half icon"></i> 자율신경계 문제</h4>
+            <ul>
+                <li><strong>호흡기 문제:</strong> C4 이상 손상 시 호흡근 마비(인공호흡기), C5-T12 손상 시 기침 능력 저하로 폐렴 위험 증가.</li>
+                <li><strong>체온 조절 손상:</strong> 손상 부위 아래로 땀 분비, 혈관 수축/확장 조절이 불가능해짐.</li>
+                <li><strong>강직 (Spasticity):</strong> 척수충격 후 나타나는 근육 긴장도 증가 현상.</li>
+                <li><strong>방광/장 기능 장애:</strong> T12 상부(반사성 방광), T12-L1 이하(무반사성 방광).</li>
+            </ul>
+        </div>
+    </div>
+    <div class="full-box">
+        <h4><i class="fas fa-band-aid icon"></i> 근골격계 및 피부 문제</h4>
+        <ul>
+            <li><strong>욕창 (Pressure Sores):</strong> 감각 상실과 지속적인 압력으로 인해 뼈 돌출부에 궤양이 생김 . <strong>예방이 치료보다 훨씬 중요합니다.</strong></li>
+            <li><strong>구축 (Contracture):</strong> 관절을 움직이지 않아 관절 주위 조직이 짧아지고 굳어버림.</li>
+            <li><strong>딴곳 뼈되기 (HO):</strong> 관절 주변의 연부조직에 비정상적인 뼈가 자라남.</li>
+            <li><strong>뼈엉성증 (Osteoporosis):</strong> 뼈에 체중이 실리지 않아 칼슘이 빠져나가 뼈가 약해짐 .</li>
+        </ul>
+    </div>
+</section>
+
+<section class="section">
+    <h2><i class="fas fa-dumbbell icon"></i> 7. 재활: 새로운 엔진 만들기</h2>
+    <p>재활의 목표는 남은 기능을 극대화하고, 팔과 어깨를 '새로운 엔진'으로 만드는 것입니다.</p>
+    <div class="flex-container">
+        <div class="box">
+            <h3>1. 급성기 (안정화 단계)</h3>
+            <ul>
+                <li><strong>호흡 관리:</strong> 기침보조훈련, 깊은호흡운동으로 폐 합병증 예방 .</li>
+                <li><strong>관절운동(ROM):</strong> 구축 예방이 가장 중요한 목표.</li>
+                <li><strong>조기 가동:</strong> 척추가 안정되고 혈압이 유지되면 구르기, 앉기 훈련 시작.</li>
+            </ul>
+        </div>
+        <div class="box">
+            <h3>2. 아급성기 (강화 단계)</h3>
+            <p>독립적인 이동(Transfers)과 휠체어 조작을 위해 <strong>팔과 어깨 근육을 집중 강화</strong>합니다.</p>
+            <ul>
+                <li><strong>핵심 근육:</strong> 앞톱니근, 넓은등근, 큰가슴근, 위팔세갈래근 .</li>
+                <li><strong>심폐지구력 훈련:</strong> '팔 자전거(Arm ergometer)' 등으로 심폐 능력을 향상시킵니다.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="full-box">
+        <h3>3. 기능 훈련 (기술 습득)</h3>
+        <ul>
+            <li><strong>일상생활활동(ADL):</strong> 침상에서 구르기, 일어나 앉기, 미끄럼판(Sliding board)을 이용한 이동 훈련 .</li>
+            <li><strong>보행 훈련:</strong> 보조기(KAFO, AFO)와 목발을 이용한 다양한 보행 패턴 훈련 .</li>
+            <li><strong>휠체어 훈련:</strong> 경사로 오르기, 턱을 넘기 위한 <strong>'휠리(Wheelie, 앞바퀴 들기)'</strong> 기술 습득.</li>
+        </ul>
+    </div>
+</section>
+
+</div>
+</body>
+</html>
+
+
+
